@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- TREE VIEW -->
+    <record id="view_tp_jury_tree" model="ir.ui.view">
+        <field name="name">tp.jury.tree</field>
+        <field name="model">tp.jury</field>
+        <field name="arch" type="xml">
+            <tree string="Jurys">
+                <field name="name"/>
+                <field name="responsable_id"/>
+                <field name="date_jury"/>
+                <field name="statut"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_tp_jury_form" model="ir.ui.view">
+        <field name="name">tp.jury.form</field>
+        <field name="model">tp.jury</field>
+        <field name="arch" type="xml">
+            <form string="Jury">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="responsable_id"/>
+                        <field name="date_jury"/>
+                        <field name="statut"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_tp_jury" model="ir.actions.act_window">
+        <field name="name">Jurys</field>
+        <field name="res_model">tp.jury</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- MENUS -->
+    <menuitem id="menu_tp_jury_root" name="Jurys TP" sequence="10"/>
+    <menuitem id="menu_tp_jury"
+              name="Gestion des jurys"
+              parent="menu_tp_jury_root"
+              action="action_tp_jury"
+              sequence="10"/>
+
+</odoo>
